@@ -3,446 +3,923 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101a17">
-<meta name="description" content="Discover the vision behind Gora VR.">
-<title>Gora VR — Our Vision</title>
+<meta name="theme-color" content="#100303">
+<meta name="description" content="Gora VR — The forest is alive.">
+<title>GORA VR — The Forest Is Alive</title>
 
 <style>
+
+/* =====================================
+   GORA VR — THE LIVING WEBSITE
+===================================== */
+
 :root {
-  --background: #101713;
-  --panel: #19241e;
-  --panel-light: #202e25;
-  --green: #7caa7d;
-  --text: #e1e9df;
-  --muted: #9eafa0;
-  --border: #35483a;
+    --red: #b71919;
+    --bright-red: #ed2929;
+    --dark-red: #350707;
+    --text: #e5d8d0;
+    --muted: #b29b90;
+    --border: rgba(170,35,25,.6);
 }
 
 * {
-  box-sizing: border-box;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  margin: 0;
-  font-family: "Segoe UI", Arial, sans-serif;
-  background: var(--background);
-  color: var(--text);
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #100303;
+    color: var(--text);
+    overflow-x: hidden;
 }
 
-/* NAVIGATION */
+/* =====================================
+   ANIMATED WALLPAPER
+===================================== */
+
+.background {
+    position: fixed;
+    inset: -8%;
+    z-index: -5;
+
+    background-image: url("Gore-Wallpaper.png");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    transform-origin: center;
+
+    animation: backgroundThrob 3.5s ease-in-out infinite;
+}
+
+@keyframes backgroundThrob {
+    0%, 100% {
+        transform: scale(1);
+        filter: brightness(.7) saturate(.9);
+    }
+
+    50% {
+        transform: scale(1.14);
+        filter: brightness(1.15) saturate(1.3);
+    }
+}
+
+/* =====================================
+   DARK OVERLAY
+===================================== */
+
+.background-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: -4;
+
+    background: rgba(12,0,0,.77);
+
+    animation: overlayThrob 4s ease-in-out infinite;
+}
+
+@keyframes overlayThrob {
+    0%, 100% {
+        background-color: rgba(12,0,0,.82);
+    }
+
+    50% {
+        background-color: rgba(35,0,0,.66);
+    }
+}
+
+/* VIGNETTE */
+
+.atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 10%,
+        rgba(0,0,0,.7) 100%
+    );
+}
+
+/* =====================================
+   NAVIGATION
+===================================== */
 
 header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
+    position: sticky;
+    top: 0;
+    z-index: 20;
 
-  padding: 17px 6%;
+    padding: 18px 6%;
 
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
-  background: rgba(16,23,19,.95);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
+    background: rgba(12,3,3,.94);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+
+    animation: headerThrob 4s ease-in-out infinite;
+}
+
+@keyframes headerThrob {
+    0%, 100% {
+        border-color: #51201c;
+    }
+
+    50% {
+        border-color: #ed2929;
+        box-shadow: 0 4px 20px rgba(180,0,0,.2);
+    }
 }
 
 .logo {
-  color: #d5e4d5;
-  font-size: 20px;
-  font-weight: 900;
-  letter-spacing: 3px;
-  text-decoration: none;
+    color: #e5c9bd;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-decoration: none;
+
+    animation: logoThrob 3s ease-in-out infinite;
+}
+
+@keyframes logoThrob {
+    0%, 100% {
+        color: #e5c9bd;
+    }
+
+    50% {
+        color: #ff5548;
+    }
 }
 
 header a:not(.logo) {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
 }
 
 header a:hover {
-  color: white;
+    color: var(--bright-red);
 }
 
-/* CONTAINER */
+/* =====================================
+   CONTAINER
+===================================== */
 
 .container {
-  width: min(1000px,88%);
-  margin: auto;
+    width: min(1000px,88%);
+    margin: auto;
 }
 
-/* HERO */
+/* =====================================
+   HERO
+===================================== */
 
 .hero {
-  min-height: 480px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+    min-height: 570px;
 
-  background-color: #101c16;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+
+    border-bottom: 1px solid var(--border);
+
+    animation: heroThrob 4s ease-in-out infinite;
+}
+
+@keyframes heroThrob {
+    0%, 100% {
+        box-shadow: inset 0 0 30px rgba(100,0,0,.1);
+    }
+
+    50% {
+        box-shadow: inset 0 0 120px rgba(180,0,0,.35);
+    }
 }
 
 .hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("gora-vr.png");
-  background-size: cover;
-  background-position: center;
-  filter: brightness(.22) saturate(.55);
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(5,15,9,.4);
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(15,0,0,.35);
 }
 
 .hero-content {
-  position: relative;
-  z-index: 1;
-  padding: 70px 20px;
+    position: relative;
+    z-index: 2;
+    padding: 80px 20px;
 }
 
 .eyebrow {
-  color: #9bbd9d;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 5px;
+    color: #ed3930;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 6px;
 }
 
 .hero h1 {
-  margin: 20px 0 10px;
-  font-size: clamp(55px,10vw,100px);
-  letter-spacing: 12px;
-  color: #e0e9df;
+    margin: 25px 0 10px;
+
+    font-size: clamp(55px,11vw,110px);
+    font-weight: 1000;
+    letter-spacing: 12px;
+
+    color: #e9d8ce;
+
+    animation: titleThrob 3s ease-in-out infinite;
+}
+
+@keyframes titleThrob {
+    0%, 100% {
+        transform: scale(1);
+        text-shadow: 0 0 15px rgba(200,0,0,.3);
+    }
+
+    50% {
+        transform: scale(1.06);
+        text-shadow: 0 0 45px rgba(230,0,0,.8);
+    }
 }
 
 .hero p {
-  color: #aab9aa;
-  font-size: 17px;
+    color: #c2a89c;
+    font-size: 14px;
+    letter-spacing: 4px;
 }
 
-/* BUTTON */
+/* =====================================
+   WARNING
+===================================== */
+
+.warning {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 18px;
+
+    color: #ff5550;
+    background: rgba(55,5,5,.85);
+
+    border: 1px solid #a5221d;
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    animation: warningThrob 1.8s ease-in-out infinite;
+}
+
+@keyframes warningThrob {
+    0%, 100% {
+        background-color: rgba(55,5,5,.85);
+        box-shadow: 0 0 5px rgba(200,0,0,.1);
+    }
+
+    50% {
+        background-color: rgba(110,8,8,.95);
+        box-shadow: 0 0 25px rgba(230,0,0,.4);
+    }
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
 
 .button {
-  display: inline-block;
-  padding: 12px 20px;
-  margin-top: 15px;
+    display: inline-block;
 
-  color: #e5eee4;
-  background: #263b2b;
-  border: 1px solid #526b53;
+    padding: 14px 22px;
+    margin-top: 20px;
 
-  text-decoration: none;
-  font-size: 13px;
+    color: #f0ded5;
+    background: rgba(100,15,12,.8);
+
+    border: 1px solid #a32a22;
+
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    animation: buttonThrob 3s ease-in-out infinite;
+    transition: background .2s;
+}
+
+@keyframes buttonThrob {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 rgba(200,0,0,0);
+    }
+
+    50% {
+        transform: scale(1.045);
+        box-shadow: 0 0 20px rgba(200,0,0,.4);
+    }
 }
 
 .button:hover {
-  background: #344e38;
+    background: #9e211b;
+    color: white;
 }
 
-/* SECTIONS */
+/* =====================================
+   SECTIONS
+===================================== */
 
 section {
-  padding: 65px 0;
-  border-bottom: 1px solid #27372c;
+    padding: 75px 0;
+    border-bottom: 1px solid rgba(130,25,20,.3);
+
+    animation: sectionThrob 5s ease-in-out infinite;
+}
+
+@keyframes sectionThrob {
+    0%, 100% {
+        border-color: rgba(130,25,20,.3);
+    }
+
+    50% {
+        border-color: rgba(220,35,25,.7);
+    }
 }
 
 .section-label {
-  color: #80a884;
-  font-size: 11px;
-  letter-spacing: 4px;
-  font-weight: bold;
+    color: #e04437;
+    font-size: 10px;
+    letter-spacing: 5px;
+    font-weight: bold;
 }
 
 h2 {
-  font-size: 30px;
-  color: #d5e5d5;
-  margin: 12px 0 20px;
+    font-size: 30px;
+    color: #e5d0c5;
+    margin: 15px 0 25px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    animation: headingThrob 4s ease-in-out infinite;
+}
+
+@keyframes headingThrob {
+    0%, 100% {
+        color: #e5d0c5;
+        text-shadow: 0 0 5px rgba(150,0,0,.1);
+    }
+
+    50% {
+        color: #ff6455;
+        text-shadow: 0 0 20px rgba(220,0,0,.4);
+    }
 }
 
 p {
-  color: var(--muted);
-  line-height: 1.9;
-  font-size: 15px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
 }
 
-/* CONTENT PANELS */
+/* =====================================
+   PANELS
+===================================== */
 
 .panel {
-  padding: 25px;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  margin-top: 20px;
+    position: relative;
+    padding: 30px;
+
+    background: rgba(20,7,6,.89);
+    border: 1px solid var(--border);
+
+    margin-top: 20px;
+
+    backdrop-filter: blur(8px);
+
+    animation: panelThrob 4s ease-in-out infinite;
+}
+
+.panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 3px;
+    background: #a91c17;
+
+    animation: sideThrob 2.5s ease-in-out infinite;
+}
+
+@keyframes sideThrob {
+    0%, 100% {
+        background: #75100d;
+    }
+
+    50% {
+        background: #ff3027;
+    }
+}
+
+@keyframes panelThrob {
+    0%, 100% {
+        border-color: rgba(120,25,20,.45);
+        box-shadow: inset 0 0 20px rgba(100,0,0,.08);
+    }
+
+    50% {
+        border-color: rgba(220,35,25,.8);
+        box-shadow:
+            inset 0 0 55px rgba(140,0,0,.2),
+            0 0 25px rgba(150,0,0,.12);
+    }
 }
 
 .panel p:first-child {
-  margin-top: 0;
+    margin-top: 0;
 }
 
 .panel p:last-child {
-  margin-bottom: 0;
+    margin-bottom: 0;
 }
 
-/* IMAGE GALLERY */
+/* =====================================
+   ORGANIC PANELS
+===================================== */
+
+.organic {
+    position: relative;
+    overflow: hidden;
+
+    padding: 35px;
+
+    background: rgba(35,8,7,.88);
+    border: 1px solid #70221b;
+
+    margin-top: 25px;
+
+    backdrop-filter: blur(8px);
+
+    animation: organicPanelThrob 3.5s ease-in-out infinite;
+}
+
+@keyframes organicPanelThrob {
+    0%, 100% {
+        transform: scale(1);
+        border-color: #70221b;
+    }
+
+    50% {
+        transform: scale(1.012);
+        border-color: #e03329;
+    }
+}
+
+.organic::after {
+    content: "";
+
+    position: absolute;
+    width: 180px;
+    height: 180px;
+
+    right: -70px;
+    bottom: -100px;
+
+    border-radius: 50%;
+
+    background: #a51b16;
+    opacity: .12;
+
+    animation: organicPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes organicPulse {
+    0%, 100% {
+        transform: scale(.75);
+        opacity: .08;
+    }
+
+    50% {
+        transform: scale(1.4);
+        opacity: .35;
+    }
+}
+
+/* =====================================
+   GALLERY
+===================================== */
 
 .gallery {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 15px;
-  margin-top: 25px;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-top: 30px;
 }
 
 .gallery img {
-  width: 100%;
-  height: 260px;
-  display: block;
-  object-fit: cover;
-  background: #18231c;
-  border: 1px solid #405443;
-  filter: brightness(.8) saturate(.8);
-  transition: .2s;
+    width: 100%;
+    height: 260px;
+
+    display: block;
+    object-fit: cover;
+
+    background: #100303;
+    border: 1px solid #70221b;
+
+    filter: brightness(.42) saturate(.7) contrast(1.2);
+
+    animation: imageThrob 4s ease-in-out infinite;
+
+    transition: filter .3s;
+}
+
+.gallery img:nth-child(even) {
+    animation-delay: -2s;
+}
+
+@keyframes imageThrob {
+    0%, 100% {
+        filter: brightness(.4) saturate(.7);
+        transform: scale(1);
+    }
+
+    50% {
+        filter: brightness(.65) saturate(1.15);
+        transform: scale(1.025);
+    }
 }
 
 .gallery img:hover {
-  filter: brightness(1);
+    filter: brightness(.85) saturate(1);
 }
 
-/* DEVELOPMENT */
+/* =====================================
+   DEVELOPMENT
+===================================== */
 
 .status {
-  display: inline-block;
-  padding: 8px 13px;
-  color: #b8d9b7;
-  background: #243b28;
-  border: 1px solid #496d4a;
-  font-size: 11px;
-  letter-spacing: 2px;
+    display: inline-block;
+    padding: 10px 14px;
+
+    color: #ff6458;
+    background: rgba(70,8,7,.9);
+
+    border: 1px solid #a52b23;
+
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    animation: warningThrob 1.8s ease-in-out infinite;
 }
 
-/* FOOTER */
+/* =====================================
+   FINAL MESSAGE
+===================================== */
+
+.final-message {
+    padding: 55px 20px;
+
+    text-align: center;
+
+    background: rgba(20,4,4,.92);
+    border: 1px solid #79201a;
+
+    animation: panelThrob 3.5s ease-in-out infinite;
+}
+
+.final-message h2 {
+    color: #e33b30;
+    letter-spacing: 5px;
+    font-size: clamp(25px,5vw,42px);
+}
+
+/* =====================================
+   FOOTER
+===================================== */
 
 footer {
-  padding: 40px 10px;
-  text-align: center;
-  color: #718476;
-  font-size: 11px;
+    padding: 45px 10px;
+    text-align: center;
+
+    color: #8c6258;
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    background: rgba(10,2,2,.9);
+
+    animation: footerThrob 4s ease-in-out infinite;
 }
 
-/* MOBILE */
+@keyframes footerThrob {
+    0%, 100% {
+        color: #8c6258;
+    }
+
+    50% {
+        color: #e33b30;
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
 
 @media(max-width:650px) {
-  header {
-    flex-direction: column;
-  }
 
-  .gallery {
-    grid-template-columns: 1fr;
-  }
+    header {
+        flex-direction: column;
+        gap: 13px;
+    }
 
-  .hero {
-    min-height: 390px;
-  }
+    .gallery {
+        grid-template-columns: 1fr;
+    }
 
-  section {
-    padding: 45px 0;
-  }
+    .hero {
+        min-height: 430px;
+    }
+
+    .hero h1 {
+        letter-spacing: 6px;
+    }
+
+    section {
+        padding: 50px 0;
+    }
+
+    .panel,
+    .organic {
+        padding: 23px;
+    }
 }
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media(prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
+<div class="background"></div>
+<div class="background-overlay"></div>
+<div class="atmosphere"></div>
+
 <header>
-  <a class="logo" href="index.html">WAVE PRD</a>
-  <a href="index.html">← Back to WAVE PRD</a>
+    <a class="logo" href="index.html">WAVE PRD</a>
+    <a href="index.html">← BACK TO WAVE PRD</a>
 </header>
 
 <!-- HERO -->
 
 <div class="hero">
-  <div class="hero-content">
 
-    <span class="eyebrow">A WAVE PRODUCTIONS PROJECT</span>
+    <div class="hero-content">
 
-    <h1>GORA VR</h1>
+        <span class="eyebrow">
+            A WAVE PRODUCTIONS PROJECT
+        </span>
 
-    <p>Our vision. Our world. Our project.</p>
+        <h1>GORA VR</h1>
 
-    <a class="button" href="#vision">Discover the vision ↓</a>
+        <p>THE FOREST IS ALIVE.</p>
 
-  </div>
+        <div class="warning">
+            ⚠ INTENSE SURVIVAL HORROR EXPERIENCE
+        </div>
+
+        <br>
+
+        <a class="button" href="#vision">
+            ENTER THE EXPERIENCE ↓
+        </a>
+
+    </div>
+
 </div>
 
 <main class="container">
 
-  <!-- VISION -->
+    <!-- VISION -->
 
-  <section id="vision">
+    <section id="vision">
 
-    <span class="section-label">01 / THE IDEA</span>
+        <span class="section-label">01 / THE IDEA</span>
 
-    <h2>Our vision</h2>
+        <h2>SOMETHING IS WRONG HERE.</h2>
 
-    <div class="panel">
+        <div class="panel">
 
-      <p>
-        Gora VR is a virtual reality horror project built around
-        exploration, atmosphere and survival.
-      </p>
+            <p>
+                Gora VR is an experimental virtual reality survival-horror
+                experience built around an environment that feels
+                fundamentally unnatural.
+            </p>
 
-      <p>
-        We want to create an experience where the environment itself
-        feels unsettling. A world that makes players question what
-        might be waiting beyond the trees.
-      </p>
+            <p>
+                The forest isn't simply somewhere you explore.
+                It is somewhere you shouldn't have entered.
+            </p>
 
-      <p>
-        Our goal is to make the forest feel like somewhere you
-        shouldn't be.
-      </p>
+            <p>
+                Every sound, every clearing and every shadow contributes
+                to an atmosphere of constant unease.
+            </p>
 
-    </div>
+        </div>
 
-  </section>
+    </section>
 
-  <!-- WORLD -->
+    <!-- WORLD -->
 
-  <section id="world">
+    <section id="world">
 
-    <span class="section-label">02 / THE WORLD</span>
+        <span class="section-label">02 / THE WORLD</span>
 
-    <h2>A forest with secrets</h2>
+        <h2>THE FOREST ISN'T NORMAL.</h2>
 
-    <div class="panel">
+        <div class="organic">
 
-      <p>
-        The game takes place in a mysterious forest.
-        Players explore their surroundings, search for materials
-        and work towards finding a way out.
-      </p>
+            <p>
+                Somewhere beneath the trees lies something unknown.
+            </p>
 
-      <p>
-        The environment is an important part of the experience.
-        Every path, clearing and abandoned location should
-        contribute to the atmosphere.
-      </p>
+            <p>
+                The deeper you explore, the more unfamiliar the
+                environment becomes. Locations that should feel
+                ordinary begin to feel completely wrong.
+            </p>
 
-    </div>
+            <p>
+                The forest holds secrets. Some are better left
+                undiscovered.
+            </p>
 
-  </section>
+        </div>
 
-  <!-- GAMEPLAY -->
+    </section>
 
-  <section id="gameplay">
+    <!-- GAMEPLAY -->
 
-    <span class="section-label">03 / GAMEPLAY</span>
+    <section id="gameplay">
 
-    <h2>Explore. Collect. Escape.</h2>
+        <span class="section-label">03 / GAMEPLAY</span>
 
-    <div class="panel">
+        <h2>EXPLORE. COLLECT. SURVIVE.</h2>
 
-      <p>
-        Exploration, movement, crafting and survival are at the
-        heart of Gora VR.
-      </p>
+        <div class="panel">
 
-      <p>
-        Players will need to explore the forest and collect
-        resources to progress.
-      </p>
+            <p>
+                Exploration, movement, crafting and survival are
+                at the heart of Gora VR.
+            </p>
 
-      <p>
-        Finding a way out won't necessarily be easy.
-      </p>
+            <p>
+                Search the forest for resources. Gather materials.
+                Craft what you need to progress.
+            </p>
 
-    </div>
+            <p>
+                Your objective is simple: find a way out.
+            </p>
 
-  </section>
+            <p>
+                Getting there is another story.
+            </p>
 
-  <!-- GALLERY -->
+        </div>
 
-  <section id="gallery">
+    </section>
 
-    <span class="section-label">04 / VISUALS</span>
+    <!-- ATMOSPHERE -->
 
-    <h2>Gallery</h2>
+    <section id="atmosphere">
 
-    <p>
-      A look into the world of Gora VR.
-    </p>
+        <span class="section-label">04 / ATMOSPHERE</span>
 
-    <div class="gallery">
+        <h2>A WORLD THAT FEELS ALIVE.</h2>
 
-      <img src="gora-vr.png" alt="Gora VR artwork">
+        <div class="organic">
 
-      <img src="screenshot-2.png" alt="Gora VR screenshot">
+            <p>
+                Gora VR explores a disturbing organic horror aesthetic.
+            </p>
 
-      <img src="screenshot-3.png" alt="Gora VR screenshot">
+            <p>
+                Unnatural environments, grotesque architecture,
+                unsettling creature designs and environments that
+                seem to move when nobody is watching.
+            </p>
 
-      <img src="screenshot-4.png" alt="Gora VR screenshot">
+            <p>
+                The world should never feel comfortable.
+            </p>
 
-    </div>
+        </div>
 
-  </section>
+    </section>
 
-  <!-- DEVELOPMENT -->
+    <!-- GALLERY -->
 
-  <section id="development">
+    <section id="gallery">
 
-    <span class="section-label">05 / DEVELOPMENT</span>
+        <span class="section-label">05 / VISUAL RECORDS</span>
 
-    <h2>Currently in development</h2>
+        <h2>THE WORLD OF GORA.</h2>
 
-    <div class="panel">
+        <p>A glimpse into the forest.</p>
 
-      <span class="status">IN DEVELOPMENT</span>
+        <div class="gallery">
 
-      <p>
-        Gora VR is currently being developed by WAVE PRD.
-        More information, screenshots and updates will be
-        shared as the project progresses.
-      </p>
+            <img src="gora-vr.png" alt="Gora VR artwork">
 
-    </div>
+            <img src="screenshot-2.png" alt="Gora VR screenshot">
 
-  </section>
+            <img src="screenshot-3.png" alt="Gora VR screenshot">
 
-  <!-- BACK -->
+            <img src="screenshot-4.png" alt="Gora VR screenshot">
 
-  <section>
+        </div>
 
-    <h2>Discover more from WAVE PRD</h2>
+    </section>
 
-    <p>
-      Explore our other creative projects and work.
-    </p>
+    <!-- DEVELOPMENT -->
 
-    <a class="button" href="index.html">
-      ← Return to WAVE PRD
-    </a>
+    <section id="development">
 
-  </section>
+        <span class="section-label">06 / DEVELOPMENT</span>
+
+        <h2>THE PROJECT IS EVOLVING.</h2>
+
+        <div class="panel">
+
+            <span class="status">● IN DEVELOPMENT</span>
+
+            <p>
+                Gora VR is currently being developed by WAVE PRD.
+                More information, screenshots and development
+                updates will be shared as the project progresses.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FINAL MESSAGE -->
+
+    <section>
+
+        <div class="final-message">
+
+            <h2>THE FOREST IS WAITING.</h2>
+
+            <p>
+                You can enter the forest.
+                You might not find your way back.
+            </p>
+
+            <a class="button" href="index.html">
+                ← RETURN TO WAVE PRD
+            </a>
+
+        </div>
+
+    </section>
 
 </main>
 
 <footer>
-  © <span id="year"></span> WAVE PRD · GORA VR
+    © <span id="year"></span> WAVE PRD · GORA VR
 </footer>
 
 <script>
-document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 </script>
 
 </body>
