@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a17">
+<meta name="description" content="Discover the vision behind Gora VR.">
+<title>Gora VR — Our Vision</title>
+
+<style>
+:root {
+  --background: #101713;
+  --panel: #19241e;
+  --panel-light: #202e25;
+  --green: #7caa7d;
+  --text: #e1e9df;
+  --muted: #9eafa0;
+  --border: #35483a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+/* NAVIGATION */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  padding: 17px 6%;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+
+  background: rgba(16,23,19,.95);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  color: #d5e4d5;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-decoration: none;
+}
+
+header a:not(.logo) {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+header a:hover {
+  color: white;
+}
+
+/* CONTAINER */
+
+.container {
+  width: min(1000px,88%);
+  margin: auto;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  background-color: #101c16;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("gora-vr.png");
+  background-size: cover;
+  background-position: center;
+  filter: brightness(.22) saturate(.55);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(5,15,9,.4);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 70px 20px;
+}
+
+.eyebrow {
+  color: #9bbd9d;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 5px;
+}
+
+.hero h1 {
+  margin: 20px 0 10px;
+  font-size: clamp(55px,10vw,100px);
+  letter-spacing: 12px;
+  color: #e0e9df;
+}
+
+.hero p {
+  color: #aab9aa;
+  font-size: 17px;
+}
+
+/* BUTTON */
+
+.button {
+  display: inline-block;
+  padding: 12px 20px;
+  margin-top: 15px;
+
+  color: #e5eee4;
+  background: #263b2b;
+  border: 1px solid #526b53;
+
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.button:hover {
+  background: #344e38;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 65px 0;
+  border-bottom: 1px solid #27372c;
+}
+
+.section-label {
+  color: #80a884;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: 30px;
+  color: #d5e5d5;
+  margin: 12px 0 20px;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+/* CONTENT PANELS */
+
+.panel {
+  padding: 25px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  margin-top: 20px;
+}
+
+.panel p:first-child {
+  margin-top: 0;
+}
+
+.panel p:last-child {
+  margin-bottom: 0;
+}
+
+/* IMAGE GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 260px;
+  display: block;
+  object-fit: cover;
+  background: #18231c;
+  border: 1px solid #405443;
+  filter: brightness(.8) saturate(.8);
+  transition: .2s;
+}
+
+.gallery img:hover {
+  filter: brightness(1);
+}
+
+/* DEVELOPMENT */
+
+.status {
+  display: inline-block;
+  padding: 8px 13px;
+  color: #b8d9b7;
+  background: #243b28;
+  border: 1px solid #496d4a;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 40px 10px;
+  text-align: center;
+  color: #718476;
+  font-size: 11px;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+  header {
+    flex-direction: column;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 390px;
+  }
+
+  section {
+    padding: 45px 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">WAVE PRD</a>
+  <a href="index.html">← Back to WAVE PRD</a>
+</header>
+
+<!-- HERO -->
+
+<div class="hero">
+  <div class="hero-content">
+
+    <span class="eyebrow">A WAVE PRODUCTIONS PROJECT</span>
+
+    <h1>GORA VR</h1>
+
+    <p>Our vision. Our world. Our project.</p>
+
+    <a class="button" href="#vision">Discover the vision ↓</a>
+
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- VISION -->
+
+  <section id="vision">
+
+    <span class="section-label">01 / THE IDEA</span>
+
+    <h2>Our vision</h2>
+
+    <div class="panel">
+
+      <p>
+        Gora VR is a virtual reality horror project built around
+        exploration, atmosphere and survival.
+      </p>
+
+      <p>
+        We want to create an experience where the environment itself
+        feels unsettling. A world that makes players question what
+        might be waiting beyond the trees.
+      </p>
+
+      <p>
+        Our goal is to make the forest feel like somewhere you
+        shouldn't be.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- WORLD -->
+
+  <section id="world">
+
+    <span class="section-label">02 / THE WORLD</span>
+
+    <h2>A forest with secrets</h2>
+
+    <div class="panel">
+
+      <p>
+        The game takes place in a mysterious forest.
+        Players explore their surroundings, search for materials
+        and work towards finding a way out.
+      </p>
+
+      <p>
+        The environment is an important part of the experience.
+        Every path, clearing and abandoned location should
+        contribute to the atmosphere.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- GAMEPLAY -->
+
+  <section id="gameplay">
+
+    <span class="section-label">03 / GAMEPLAY</span>
+
+    <h2>Explore. Collect. Escape.</h2>
+
+    <div class="panel">
+
+      <p>
+        Exploration, movement, crafting and survival are at the
+        heart of Gora VR.
+      </p>
+
+      <p>
+        Players will need to explore the forest and collect
+        resources to progress.
+      </p>
+
+      <p>
+        Finding a way out won't necessarily be easy.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section id="gallery">
+
+    <span class="section-label">04 / VISUALS</span>
+
+    <h2>Gallery</h2>
+
+    <p>
+      A look into the world of Gora VR.
+    </p>
+
+    <div class="gallery">
+
+      <img src="gora-vr.png" alt="Gora VR artwork">
+
+      <img src="screenshot-2.png" alt="Gora VR screenshot">
+
+      <img src="screenshot-3.png" alt="Gora VR screenshot">
+
+      <img src="screenshot-4.png" alt="Gora VR screenshot">
+
+    </div>
+
+  </section>
+
+  <!-- DEVELOPMENT -->
+
+  <section id="development">
+
+    <span class="section-label">05 / DEVELOPMENT</span>
+
+    <h2>Currently in development</h2>
+
+    <div class="panel">
+
+      <span class="status">IN DEVELOPMENT</span>
+
+      <p>
+        Gora VR is currently being developed by WAVE PRD.
+        More information, screenshots and updates will be
+        shared as the project progresses.
+      </p>
+
+    </div>
+
+  </section>
+
+  <!-- BACK -->
+
+  <section>
+
+    <h2>Discover more from WAVE PRD</h2>
+
+    <p>
+      Explore our other creative projects and work.
+    </p>
+
+    <a class="button" href="index.html">
+      ← Return to WAVE PRD
+    </a>
+
+  </section>
+
+</main>
+
+<footer>
+  © <span id="year"></span> WAVE PRD · GORA VR
+</footer>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
